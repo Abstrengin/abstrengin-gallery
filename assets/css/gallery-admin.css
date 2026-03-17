@@ -1,0 +1,59 @@
+/* Abstrengin Gallery Admin Styles */
+
+.abstrengin-gallery-image-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin: 10px 0;
+    padding: 0;
+}
+
+.abstrengin-gallery-image-list li {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.abstrengin-gallery-image-list li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.abstrengin-gallery-image-list li .abstrengin-remove-image {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    background: rgba(200, 0, 0, 0.85);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.abstrengin-gallery-image-list li:hover .abstrengin-remove-image {
+    opacity: 1;
+}
+
+.abstrengin-gallery-image-list li.ui-sortable-helper {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.abstrengin-gallery-image-list li.ui-sortable-placeholder {
+    border: 2px dashed #0073aa;
+    background: #f0f6fc;
+    visibility: visible !important;
+}

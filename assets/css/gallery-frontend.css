@@ -1,0 +1,263 @@
+/* ========================================
+   Abstrengin Gallery Frontend Styles
+   ======================================== */
+
+/* --- Base Gallery Container --- */
+.abstrengin-gallery {
+    margin: 1.5em 0;
+}
+
+/* --- 16:9 Grid Layout --- */
+.abstrengin-gallery--16x9 {
+    display: grid;
+    grid-template-columns: repeat(var(--abstrengin-columns, 3), 1fr);
+    gap: var(--abstrengin-gap, 10px);
+}
+
+.abstrengin-gallery--16x9 .abstrengin-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 16 / 9;
+}
+
+.abstrengin-gallery--16x9 .abstrengin-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Masonry Layout --- */
+.abstrengin-gallery--masonry {
+    columns: var(--abstrengin-columns, 3);
+    column-gap: var(--abstrengin-gap, 10px);
+}
+
+.abstrengin-gallery--masonry .abstrengin-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: var(--abstrengin-gap, 10px);
+    break-inside: avoid;
+}
+
+.abstrengin-gallery--masonry .abstrengin-gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Mosaic Layout --- */
+.abstrengin-gallery--mosaic {
+    display: grid;
+    gap: var(--abstrengin-gap, 10px);
+    grid-template-columns: repeat(var(--abstrengin-columns, 3), 1fr);
+    grid-auto-rows: 200px;
+    grid-auto-flow: dense;
+}
+
+/* Make every 5th item span 2 columns, every 7th span 2 rows for variety */
+.abstrengin-gallery--mosaic .abstrengin-gallery-item:nth-child(5n+1) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.abstrengin-gallery--mosaic .abstrengin-gallery-item:nth-child(7n+4) {
+    grid-row: span 2;
+}
+
+.abstrengin-gallery--mosaic .abstrengin-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.abstrengin-gallery--mosaic .abstrengin-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Hover Effect --- */
+.abstrengin-gallery-item {
+    cursor: pointer;
+}
+
+.abstrengin-gallery-item img {
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.abstrengin-gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.35s ease;
+    pointer-events: none;
+}
+
+.abstrengin-gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.85);
+}
+
+.abstrengin-gallery-item:hover::after {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* Optional: show a zoom icon on hover */
+.abstrengin-gallery-item .abstrengin-gallery-zoom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.abstrengin-gallery-item .abstrengin-gallery-zoom svg {
+    fill: #fff;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.abstrengin-gallery-item:hover .abstrengin-gallery-zoom {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* ========================================
+   Lightbox
+   ======================================== */
+.abstrengin-lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.abstrengin-lightbox-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.abstrengin-lightbox-overlay img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.abstrengin-lightbox-overlay.active img {
+    transform: scale(1);
+}
+
+.abstrengin-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 36px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    z-index: 10;
+    padding: 5px 10px;
+    transition: color 0.2s;
+}
+
+.abstrengin-lightbox-close:hover {
+    color: #ccc;
+}
+
+.abstrengin-lightbox-prev,
+.abstrengin-lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 48px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 10;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.abstrengin-lightbox-prev:hover,
+.abstrengin-lightbox-next:hover {
+    color: #ccc;
+}
+
+.abstrengin-lightbox-prev {
+    left: 20px;
+}
+
+.abstrengin-lightbox-next {
+    right: 20px;
+}
+
+.abstrengin-lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ccc;
+    font-size: 14px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .abstrengin-gallery--16x9,
+    .abstrengin-gallery--mosaic {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .abstrengin-gallery--masonry {
+        columns: 2;
+    }
+
+    .abstrengin-gallery--mosaic .abstrengin-gallery-item:nth-child(5n+1) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .abstrengin-gallery--mosaic .abstrengin-gallery-item:nth-child(7n+4) {
+        grid-row: span 1;
+    }
+
+    .abstrengin-lightbox-prev,
+    .abstrengin-lightbox-next {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .abstrengin-gallery--16x9,
+    .abstrengin-gallery--mosaic {
+        grid-template-columns: 1fr;
+    }
+
+    .abstrengin-gallery--masonry {
+        columns: 1;
+    }
+}
